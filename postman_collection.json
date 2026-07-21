@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Task Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/api/v1/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Write report\",\n  \"description\": \"Quarterly report\",\n  \"status\": \"TODO\",\n  \"dueDate\": \"2026-08-01\",\n  \"priority\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/tasks"
+      }
+    },
+    {
+      "name": "Get Tasks By Status",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/tasks?status=TODO"
+      }
+    },
+    {
+      "name": "Get Task By Id",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/v1/tasks/1"
+      }
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://localhost:8080/api/v1/tasks/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Write report v2\",\n  \"description\": \"Updated\",\n  \"status\": \"IN_PROGRESS\",\n  \"dueDate\": \"2026-08-05\",\n  \"priority\": 3\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/v1/tasks/1"
+      }
+    }
+  ]
+}
